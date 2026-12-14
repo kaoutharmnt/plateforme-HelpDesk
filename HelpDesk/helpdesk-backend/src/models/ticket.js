@@ -14,6 +14,21 @@ const ticketSchema = new mongoose.Schema(
       enum: ['LOW', 'MEDIUM', 'HIGH'],
       default: 'MEDIUM',
     },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    assignedTo: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Category',
+      required: true,
+    },
   },
   { timestamps: true }
 );

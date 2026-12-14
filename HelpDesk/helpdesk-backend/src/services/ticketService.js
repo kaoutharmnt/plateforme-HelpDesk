@@ -1,4 +1,4 @@
-import { Ticket } from '../models/ticket.js';
+import { Ticket } from '../models/Ticket.js';
 
 export async function listTickets({ status, priority } = {}) {
   const filter = {};
@@ -8,11 +8,17 @@ export async function listTickets({ status, priority } = {}) {
   if (priority) {
     filter.priority = priority;
   }
-  return await Ticket.find(filter);
+  return await Ticket.find(filter)
+    .populate('createdBy', 'name email')
+    .populate('assignedTo', 'name email')
+    .populate('category', 'name');
 }
 
 export async function findTicketById(id) {
-  return await Ticket.findById(id);
+  return await Ticket.findById(id)
+    .populate('createdBy', 'name email')
+    .populate('assignedTo', 'name email')
+    .populate('category', 'name');
 }
 
 export async function createTicket(ticketData) {
@@ -21,6 +27,9 @@ export async function createTicket(ticketData) {
     description: ticketData.description,
     status: ticketData.status,
     priority: ticketData.priority,
+    createdBy: ticketData.createdBy,
+    assignedTo: ticketData.assignedTo ?? null,
+    category: ticketData.category,
   });
 }
 

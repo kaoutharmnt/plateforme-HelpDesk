@@ -1,17 +1,20 @@
 import { Router } from 'express';
 import {
-getAllTickets,
-getTicketById,
-createTicket,
-updateTicket,
-updateTicketStatus,
-deleteTicket
+  getAllTickets,
+  getTicketById,
+  createTicketController,
+  updateTicketController,
+  updateTicketStatusController,
+  deleteTicketController,
 } from '../controllers/ticketController.js';
+
 const router = Router();
+
 router.get('/', getAllTickets);
 router.get('/:id', getTicketById);
-router.post('/', createTicket);
-router.put('/:id', updateTicket);
-router.patch('/:id/status', updateTicketStatus);
-router.delete('/:id', deleteTicket);
+router.post('/', createTicketController);
+router.put('/:id', updateTicketController);
+router.patch('/:id/status', updateTicketStatusController);
+router.delete('/:id', deleteTicketController);
+
 export default router;
